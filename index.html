@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Pincessa Dee Cherista | Portfolio TJKT SMKN 1 Blitar</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Noto Sans SC untuk Mandarin -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5.3.3 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Custom Soft Pink Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-softpink-dream min-vh-100 position-relative">
+
+  <!-- ==================== AMBIENT FLOATING QUOTES & SAKURA LAYER ==================== -->
+  <div id="ambientQuotesLayer" aria-hidden="true" class="position-fixed top-0 start-0 w-100 h-100 pe-none overflow-hidden" style="z-index: 0;">
+    <!-- Floating Quote Bubble 1 (Kiri Atas) -->
+    <div class="quote-drift-1 d-none d-md-flex align-items-center gap-2 ambient-quote-bubble shadow-blush position-absolute" style="top: 6rem; left: 2rem;">
+      <span class="text-pink-soft flex-shrink-0">🌸</span>
+      <p id="ambient-q-0" class="font-serif-display fst-italic small text-berry-sub mb-0 lh-sm">
+        "Koneksi terindah lahir dari ketekunan dan hati yang lembut."
+      </p>
+    </div>
+
+    <!-- Floating Quote Bubble 2 (Kanan Tengah) -->
+    <div class="quote-drift-2 d-none d-lg-flex align-items-center gap-2 ambient-quote-bubble shadow-blush position-absolute" style="top: 44%; right: 2rem;">
+      <span class="text-pink-soft flex-shrink-0">✨</span>
+      <p id="ambient-q-1" class="font-serif-display fst-italic small text-berry-sub mb-0 lh-sm">
+        "Setiap paket data yang sampai berawal dari topologi yang terencana."
+      </p>
+    </div>
+
+    <!-- Floating Quote Bubble 3 (Kiri Bawah) -->
+    <div class="quote-drift-3 d-none d-md-flex align-items-center gap-2 ambient-quote-bubble shadow-blush position-absolute" style="bottom: 5rem; left: 2.5rem;">
+      <span class="text-pink-soft flex-shrink-0">🌷</span>
+      <p id="ambient-q-2" class="font-serif-display fst-italic small text-berry-sub mb-0 lh-sm">
+        "Belajar dengan anggun, berkarya dengan logika."
+      </p>
+    </div>
+
+    <!-- Kontainer Khusus untuk Quote yang Diterbangkan Pengguna -->
+    <div id="launchedQuotesContainer" class="position-fixed top-0 start-0 w-100 h-100 pe-none" style="z-index: 20;"></div>
+  </div>
+
+  <!-- ==================== 1. BOOTSTRAP NAVBAR ==================== -->
+  <header class="sticky-top pink-glass navbar-softpink shadow-sm" style="z-index: 1030;">
+    <nav class="navbar navbar-expand-md py-2 py-sm-3">
+      <div class="container" style="max-width: 1140px;">
+        <!-- Brand Title dengan Ikon Bunga Halus -->
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0 text-decoration-none" href="#hero">
+          <span class="brand-icon-box shadow-sm">
+            <i data-lucide="flower-2" style="width: 20px; height: 20px;"></i>
+          </span>
+          <div class="d-flex flex-column">
+            <span class="font-serif-display fw-bold fs-5 text-berry-dark lh-1">
+              Juan Pincessa
+            </span>
+            <span class="fw-semibold text-pink-accent text-uppercase mt-1" style="font-size: 11px; letter-spacing: 0.06em;">
+              TJKT • SMKN 1 Blitar
+            </span>
+          </div>
+        </a>
+
+        <!-- Switcher 3 Bahasa & Toggler Mobile (urutan kanan di mobile & desktop) -->
+        <div class="d-flex align-items-center gap-2 order-md-3">
+          <div class="btn-group lang-switcher-group shadow-sm" role="group" aria-label="Language Switcher">
+            <button type="button" onclick="setLanguage('id')" id="lang-btn-id" class="btn lang-btn active">
+              ID
+            </button>
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="btn lang-btn">
+              EN
+            </button>
+            <button type="button" onclick="setLanguage('zh')" id="lang-btn-zh" class="btn lang-btn">
+              中文
+            </button>
+          </div>
+
+          <button class="navbar-toggler border-softpink bg-softpink-100 text-berry-sub p-2 rounded-3" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle Menu">
+            <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+          </button>
+        </div>
+
+        <!-- Menu Navigasi (Bootstrap Collapse) -->
+        <div class="collapse navbar-collapse justify-content-center order-md-2 mt-3 mt-md-0" id="mobileMenu">
+          <ul class="navbar-nav gap-1 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link" href="#about" onclick="closeMobileMenu()" data-i18n="navAbout">Tentang Saya</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects" onclick="closeMobileMenu()" data-i18n="navProjects">Proyek</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills" onclick="closeMobileMenu()" data-i18n="navSkills">Keahlian</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#certificate" onclick="closeMobileMenu()" data-i18n="navCert">Sertifikat</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact" onclick="closeMobileMenu()" data-i18n="navContact">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container position-relative py-4 py-sm-5" style="z-index: 10; max-width: 1140px;">
+
+    <!-- ==================== 2. HERO SECTION (BOOTSTRAP GRID) ==================== -->
+    <section id="hero" class="row align-items-center g-4 g-lg-5 pt-2 mb-5 pb-lg-4">
+      <!-- KIRI: Perkenalan & Quote of the Moment -->
+      <div class="col-12 col-lg-7 order-2 order-lg-1">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-softpink-100 border border-softpink text-berry-sub small fw-bold shadow-sm mb-4">
+          <i data-lucide="sparkles" class="text-pink-accent" style="width: 16px; height: 16px;"></i>
+          <span data-i18n="heroBadge">Portofolio Pelajar TJKT • SMKN 1 Blitar</span>
+        </div>
+
+        <div class="mb-4">
+          <p data-i18n="heroGreeting" class="fs-6 fs-sm-5 fw-semibold text-pink-accent mb-2">
+            Halo, selamat datang! Perkenalkan, saya
+          </p>
+          <h1 class="font-serif-display display-5 fw-bold text-berry-dark lh-sm mb-3">
+            Juan Pincessa <span class="text-pink-accent fst-italic">Dee Cherista</span>
+          </h1>
+          <p data-i18n="heroSubtitle" class="fs-6 text-berry-sub fw-medium lh-lg mb-0" style="max-width: 42rem;">
+            Siswa SMKN 1 Blitar Jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT) yang antusias pada konfigurasi jaringan MikroTik (Winbox), perancangan topologi, dan pengembangan solusi database kasir yang estetik.
+          </p>
+        </div>
+
+        <!-- Tombol CTA Bootstrap -->
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4 pt-1">
+          <a href="#projects" class="btn btn-softpink rounded-4 px-4 py-3 d-inline-flex align-items-center gap-2 shadow-blush">
+            <span data-i18n="heroCtaProjects">Lihat Proyek Saya</span>
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+          </a>
+          <a href="#contact" class="btn btn-outline-softpink rounded-4 px-4 py-3 d-inline-flex align-items-center gap-2 shadow-sm">
+            <span data-i18n="heroCtaContact">Hubungi Saya</span>
+          </a>
+        </div>
+
+        <!-- Kartu Quote of the Moment + Tombol Terbangkan Quote -->
+        <div class="card pink-glass rounded-4xl shadow-blush border-0" style="border-left: 4px solid #F472B6 !important;">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2 text-pink-accent small fw-bold text-uppercase" style="letter-spacing: 0.05em;">
+                <i data-lucide="quote" style="width: 16px; height: 16px;"></i>
+                <span data-i18n="quoteLabel">Quote of the Moment</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" onclick="launchFloatingQuote()"
+                  class="btn btn-sm btn-softpink-solid rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1 shadow-sm">
+                  <i data-lucide="send" style="width: 12px; height: 12px;"></i>
+                  <span data-i18n="quoteFloatBtn">Terbangkan Quote</span>
+                </button>
+                <button type="button" onclick="nextQuote()"
+                  class="btn btn-sm btn-pill-soft rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1">
+                  <i data-lucide="refresh-cw" style="width: 12px; height: 12px;"></i>
+                  <span data-i18n="quoteBtn">Ganti Quote</span>
+                </button>
+              </div>
+            </div>
+
+            <p id="quoteText" class="font-serif-display fs-5 fst-italic text-berry-dark lh-base mb-2" style="transition: opacity 0.3s ease;">
+              "Teknologi jaringan menghubungkan perangkat, tetapi ketekunan dan kelembutan hatilah yang menghubungkan masa depan."
+            </p>
+            <p id="quoteAuthor" class="small fw-bold text-pink-accent mb-0">
+              — Juan Pincessa Dee Cherista
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- KANAN: Foto Profil (pp.jpeg) dengan Bingkai Soft Pink -->
+      <div class="col-12 col-lg-5 d-flex flex-column align-items-center justify-content-center order-1 order-lg-2">
+        <div class="profile-frame-wrapper">
+          <!-- Soft Blush Glow -->
+          <div class="profile-glow"></div>
+
+          <!-- Frame Portrait -->
+          <div class="profile-border-card shadow-blush-lg">
+            <div class="profile-inner-box">
+              <img
+                id="profileImage"
+                src="pp.jpeg"
+                alt="Juan Pincessa Dee Cherista"
+                onerror="handleImageFallback(this, 'profile')"
+              />
+
+              <!-- Tombol Upload Pratinjau Halus di Sudut Bingkai -->
+              <label for="localPpUpload" title="Pratinjau file pp.jpeg" class="camera-upload-btn shadow">
+                <i data-lucide="camera" style="width: 16px; height: 16px;"></i>
+                <input id="localPpUpload" type="file" accept="image/*" class="d-none" onchange="previewLocalFile(event, 'profileImage')" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Floating Pill 1 -->
+          <div class="quote-drift-1 position-absolute pink-glass px-3 py-2 rounded-4 shadow-blush d-flex align-items-center gap-2" style="top: -1rem; left: -0.75rem;">
+            <span class="rounded-3 bg-softpink-100 text-pink-accent d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; background-color: #F472B6 !important; color: #fff !important;">
+              <i data-lucide="network" style="width: 15px; height: 15px;"></i>
+            </span>
+            <div>
+              <p class="fw-bold text-berry-dark mb-0 lh-1" style="font-size: 11px;">SMKN 1 Blitar</p>
+              <p class="fw-semibold text-pink-accent mb-0" style="font-size: 10px;" data-i18n="badgeDept">Jurusan TJKT</p>
+            </div>
+          </div>
+
+          <!-- Floating Pill 2 -->
+          <div class="quote-drift-2 position-absolute pink-glass px-3 py-2 rounded-4 shadow-blush d-flex align-items-center gap-2" style="bottom: -1rem; right: -0.75rem;">
+            <span class="rounded-3 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; background-color: #EC4899; color: #fff;">
+              <i data-lucide="router" style="width: 15px; height: 15px;"></i>
+            </span>
+            <div>
+              <p class="fw-bold text-berry-dark mb-0 lh-1" style="font-size: 11px;">MikroTik Winbox</p>
+              <p class="fw-semibold text-pink-accent mb-0" style="font-size: 10px;" data-i18n="badgeNet">Network Config</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT ME SECTION ==================== -->
+    <section id="about" class="reveal my-5 py-3" style="scroll-margin-top: 6rem;">
+      <div class="card pink-glass rounded-4xl shadow-blush border-0">
+        <div class="card-body p-4 p-sm-5">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 border-bottom border-softpink pb-4 mb-4">
+            <div>
+              <span class="small fw-bold text-uppercase text-pink-accent" style="letter-spacing: 0.08em;" data-i18n="aboutTag">
+                Profil Singkat
+              </span>
+              <h2 class="font-serif-display h2 fw-bold text-berry-dark mt-1 mb-0" data-i18n="aboutTitle">
+                Tentang Saya
+              </h2>
+            </div>
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-4 bg-softpink-100 text-berry-sub small fw-bold border border-softpink align-self-start align-self-md-auto">
+              <i data-lucide="graduation-cap" class="text-pink-accent" style="width: 16px; height: 16px;"></i>
+              <span data-i18n="aboutSchoolBadge">SMKN 1 Blitar • Jurusan TJKT</span>
+            </div>
+          </div>
+
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-7 text-berry-sub lh-lg">
+              <p data-i18n="aboutDesc1" class="mb-3">
+                Saya <strong class="text-berry-dark">Juan Pincessa Dee Cherista</strong>, seorang siswa aktif di <strong class="text-berry-dark">SMKN 1 Blitar</strong> pada kompetensi keahlian <strong class="text-berry-dark">Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</strong>. Saya memiliki ketertarikan mendalam pada infrastruktur jaringan komputer, konfigurasi perangkat router, serta pengembangan aplikasi berbasis database.
+              </p>
+              <p data-i18n="aboutDesc2" class="mb-0">
+                Selama belajar di jurusan TJKT, saya terbiasa merancang topologi jaringan yang rapi, melakukan manajemen jaringan MikroTik menggunakan <strong class="text-berry-dark">Winbox</strong>, serta membangun sistem database dan aplikasi kasir (Point of Sale) yang fungsional dan mudah digunakan.
+              </p>
+            </div>
+
+            <!-- 3 Fokus Utama Soft Pink Cards -->
+            <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+              <div class="p-3 rounded-4 bg-softpink-50 border border-softpink d-flex align-items-center gap-3">
+                <div class="icon-square-solid">
+                  <i data-lucide="share-2" style="width: 20px; height: 20px;"></i>
+                </div>
+                <div>
+                  <h3 class="small fw-bold text-berry-dark mb-1" data-i18n="aboutCard1Title">Teknik Jaringan (Network Engineering)</h3>
+                  <p class="text-berry-sub mb-0" style="font-size: 12px;" data-i18n="aboutCard1Sub">Topologi LAN/WAN, VLAN, & Routing MikroTik Winbox</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 bg-softpink-50 border border-softpink d-flex align-items-center gap-3">
+                <div class="icon-square-solid">
+                  <i data-lucide="database" style="width: 20px; height: 20px;"></i>
+                </div>
+                <div>
+                  <h3 class="small fw-bold text-berry-dark mb-1" data-i18n="aboutCard2Title">Manajemen Server & Database</h3>
+                  <p class="text-berry-sub mb-0" style="font-size: 12px;" data-i18n="aboutCard2Sub">Struktur basis data relasional SQL & administrasi sistem</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-4 bg-softpink-50 border border-softpink d-flex align-items-center gap-3">
+                <div class="icon-square-solid">
+                  <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+                </div>
+                <div>
+                  <h3 class="small fw-bold text-berry-dark mb-1" data-i18n="aboutCard3Title">Pengembangan Aplikasi Kasir & Web</h3>
+                  <p class="text-berry-sub mb-0" style="font-size: 12px;" data-i18n="aboutCard3Sub">Sistem Point of Sale (POS) terintegrasi dan antarmuka modern</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROYEK SAYA (BOOTSTRAP GRID & CARDS) ==================== -->
+    <section id="projects" class="reveal my-5 py-3" style="scroll-margin-top: 6rem;">
+      <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="small fw-bold text-uppercase text-pink-accent" style="letter-spacing: 0.08em;" data-i18n="projectsTag">
+            Karya & Praktikum
+          </span>
+          <h2 class="font-serif-display h2 fw-bold text-berry-dark mt-1 mb-0" data-i18n="projectsTitle">
+            Proyek Saya
+          </h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" onclick="filterProjects('all')" data-filter="all" class="btn proj-filter-btn filter-pill-btn active">
+            <span data-i18n="filterAll">Semua Proyek</span>
+          </button>
+          <button type="button" onclick="filterProjects('network')" data-filter="network" class="btn proj-filter-btn filter-pill-btn">
+            <span data-i18n="filterNet">Jaringan</span>
+          </button>
+          <button type="button" onclick="filterProjects('software')" data-filter="software" class="btn proj-filter-btn filter-pill-btn">
+            <span data-i18n="filterSoft">Database & Kasir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Proyek -->
+      <div class="row g-4">
+        <!-- PROYEK 1: DATABASE (database.jpeg) -->
+        <div class="col-12 col-md-4 project-item" data-category="software">
+          <article class="card project-card pink-glass rounded-3xl overflow-hidden shadow-blush hover-lift h-100 border-0">
+            <div class="project-img-wrap" onclick="openProjectModal('database')">
+              <img
+                id="img-database"
+                src="database.jpeg"
+                alt="Proyek Database Juan Pincessa"
+                onerror="handleImageFallback(this, 'database')"
+              />
+              <div class="project-img-overlay">
+                <span class="px-3 py-2 rounded-pill bg-softpink-50 text-berry-sub small fw-bold shadow" data-i18n="viewDetail">
+                  Klik untuk Perbesar
+                </span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div class="mb-3">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="badge rounded-pill badge-softpink">
+                    SQL & Relational DB
+                  </span>
+                  <span class="fw-semibold text-pink-accent" style="font-size: 11px;">database.jpeg</span>
+                </div>
+                <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="projDbTitle">
+                  Sistem Manajemen Database
+                </h3>
+                <p class="small text-berry-sub lh-base mb-0" data-i18n="projDbDesc">
+                  Perancangan struktur tabel relasional, normalisasi data, relasi primary-foreign key, serta pengelolaan query SQL untuk penyimpanan data yang rapi dan akurat.
+                </p>
+              </div>
+              <div class="pt-3 d-flex align-items-center justify-content-between border-top border-softpink">
+                <button type="button" onclick="openProjectModal('database')"
+                  class="btn btn-link p-0 small fw-bold text-pink-accent text-decoration-none d-inline-flex align-items-center gap-1">
+                  <span data-i18n="btnInspect">Lihat Detail</span>
+                  <i data-lucide="maximize-2" style="width: 14px; height: 14px;"></i>
+                </button>
+                <label class="mb-0 fw-semibold text-pink-accent text-decoration-underline" style="cursor: pointer; font-size: 11px;">
+                  <span data-i18n="loadLocal">Pratinjau File</span>
+                  <input type="file" accept="image/*" class="d-none" onchange="previewLocalFile(event, 'img-database')" />
+                </label>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PROYEK 2: TOPOLOGI JARINGAN (topog.jpeg) -->
+        <div class="col-12 col-md-4 project-item" data-category="network">
+          <article class="card project-card pink-glass rounded-3xl overflow-hidden shadow-blush hover-lift h-100 border-0">
+            <div class="project-img-wrap" onclick="openProjectModal('topologi')">
+              <img
+                id="img-topologi"
+                src="topog.jpeg"
+                alt="Proyek Topologi Jaringan Juan Pincessa"
+                onerror="handleTopogFallback(this)"
+              />
+              <div class="project-img-overlay">
+                <span class="px-3 py-2 rounded-pill bg-softpink-50 text-berry-sub small fw-bold shadow" data-i18n="viewDetail">
+                  Klik untuk Perbesar
+                </span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div class="mb-3">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="badge rounded-pill badge-softpink">
+                    TJKT • MikroTik & VLAN
+                  </span>
+                  <span class="fw-semibold text-pink-accent" style="font-size: 11px;">topog.jpeg</span>
+                </div>
+                <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="projTopoTitle">
+                  Desain Topologi Jaringan
+                </h3>
+                <p class="small text-berry-sub lh-base mb-0" data-i18n="projTopoDesc">
+                  Arsitektur topologi jaringan skala sekolah dan kantor meliputi pembagian subnet IP, konfigurasi routing statis/dinamis, VLAN, serta manajemen gateway router.
+                </p>
+              </div>
+              <div class="pt-3 d-flex align-items-center justify-content-between border-top border-softpink">
+                <button type="button" onclick="openProjectModal('topologi')"
+                  class="btn btn-link p-0 small fw-bold text-pink-accent text-decoration-none d-inline-flex align-items-center gap-1">
+                  <span data-i18n="btnInspect">Lihat Detail</span>
+                  <i data-lucide="maximize-2" style="width: 14px; height: 14px;"></i>
+                </button>
+                <label class="mb-0 fw-semibold text-pink-accent text-decoration-underline" style="cursor: pointer; font-size: 11px;">
+                  <span data-i18n="loadLocal">Pratinjau File</span>
+                  <input type="file" accept="image/*" class="d-none" onchange="previewLocalFile(event, 'img-topologi')" />
+                </label>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PROYEK 3: KASIR (kasir.jpeg) -->
+        <div class="col-12 col-md-4 project-item" data-category="software">
+          <article class="card project-card pink-glass rounded-3xl overflow-hidden shadow-blush hover-lift h-100 border-0">
+            <div class="project-img-wrap" onclick="openProjectModal('kasir')">
+              <img
+                id="img-kasir"
+                src="kasir.jpeg"
+                alt="Proyek Aplikasi Kasir Juan Pincessa"
+                onerror="handleImageFallback(this, 'kasir')"
+              />
+              <div class="project-img-overlay">
+                <span class="px-3 py-2 rounded-pill bg-softpink-50 text-berry-sub small fw-bold shadow" data-i18n="viewDetail">
+                  Klik untuk Perbesar
+                </span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div class="mb-3">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="badge rounded-pill badge-softpink">
+                    Point of Sale (POS)
+                  </span>
+                  <span class="fw-semibold text-pink-accent" style="font-size: 11px;">kasir.jpeg</span>
+                </div>
+                <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="projKasirTitle">
+                  Aplikasi Kasir (POS)
+                </h3>
+                <p class="small text-berry-sub lh-base mb-0" data-i18n="projKasirDesc">
+                  Sistem kasir terintegrasi untuk pencatatan transaksi penjualan, perhitungan total otomatis, pengelolaan stok barang, serta rekap laporan harian.
+                </p>
+              </div>
+              <div class="pt-3 d-flex align-items-center justify-content-between border-top border-softpink">
+                <button type="button" onclick="openProjectModal('kasir')"
+                  class="btn btn-link p-0 small fw-bold text-pink-accent text-decoration-none d-inline-flex align-items-center gap-1">
+                  <span data-i18n="btnInspect">Lihat Detail</span>
+                  <i data-lucide="maximize-2" style="width: 14px; height: 14px;"></i>
+                </button>
+                <label class="mb-0 fw-semibold text-pink-accent text-decoration-underline" style="cursor: pointer; font-size: 11px;">
+                  <span data-i18n="loadLocal">Pratinjau File</span>
+                  <input type="file" accept="image/*" class="d-none" onchange="previewLocalFile(event, 'img-kasir')" />
+                </label>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SKILL SAYA ==================== -->
+    <section id="skills" class="reveal my-5 py-3" style="scroll-margin-top: 6rem;">
+      <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="small fw-bold text-uppercase text-pink-accent" style="letter-spacing: 0.08em;" data-i18n="skillsTag">
+            Kompetensi Teknis
+          </span>
+          <h2 class="font-serif-display h2 fw-bold text-berry-dark mt-1 mb-0" data-i18n="skillsTitle">
+            Keahlian & Tools
+          </h2>
+        </div>
+
+        <!-- Filter Pills Interaktif -->
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" onclick="filterSkills('all')" data-skill-filter="all" class="btn skill-filter-btn filter-pill-btn active">
+            <span data-i18n="skillFilterAll">Semua Keahlian</span>
+          </button>
+          <button type="button" onclick="filterSkills('network')" data-skill-filter="network" class="btn skill-filter-btn filter-pill-btn">
+            <span data-i18n="skillFilterNet">Jaringan & Winbox</span>
+          </button>
+          <button type="button" onclick="filterSkills('dev')" data-skill-filter="dev" class="btn skill-filter-btn filter-pill-btn">
+            <span data-i18n="skillFilterDev">Database & Aplikasi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Highlight Card: WINBOX (MikroTik RouterOS) -->
+      <div data-skill-cat="network" class="skill-item winbox-banner p-4 p-sm-5 shadow-blush-lg mb-4">
+        <div class="row align-items-center justify-content-between g-4">
+          <div class="col-12 col-lg-8">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill small fw-bold mb-3" style="background-color: rgba(255, 255, 255, 0.25);">
+              <i data-lucide="award" style="width: 14px; height: 14px;"></i>
+              <span data-i18n="winboxBadge">Keahlian Utama Jaringan</span>
+            </div>
+            <h3 class="font-serif-display h3 fw-bold mb-2">
+              Winbox (MikroTik RouterOS)
+            </h3>
+            <p class="mb-0 lh-base" style="color: #FFF5F8;" data-i18n="winboxDesc">
+              Mengoperasikan Winbox untuk konfigurasi router MikroTik mulai dari pengaturan IP Address, DHCP Server, NAT Firewall, Manajemen Bandwidth (Simple Queue), Hotspot Login, hingga pemantauan trafik jaringan secara real-time.
+            </p>
+          </div>
+          <div class="col-12 col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+            <span class="badge rounded-pill px-3 py-2 fw-bold" style="background-color: rgba(255, 255, 255, 0.25);">IP Routing & NAT</span>
+            <span class="badge rounded-pill px-3 py-2 fw-bold" style="background-color: rgba(255, 255, 255, 0.25);">Bandwidth Queue</span>
+            <span class="badge rounded-pill px-3 py-2 fw-bold" style="background-color: rgba(255, 255, 255, 0.25);">Hotspot & VLAN</span>
+            <span class="badge rounded-pill px-3 py-2 fw-bold" style="background-color: rgba(255, 255, 255, 0.25);">Firewall Filter</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Keahlian Estetik -->
+      <div class="row g-4">
+        <!-- Skill 1: Winbox -->
+        <div class="col-12 col-sm-6 col-lg-4 skill-item" data-skill-cat="network">
+          <div class="card pink-glass rounded-3xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-square">
+                  <i data-lucide="router" style="width: 20px; height: 20px;"></i>
+                </span>
+                <span class="badge rounded-pill badge-softpink" data-i18n="tagNet">
+                  Jaringan
+                </span>
+              </div>
+              <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2">Winbox & MikroTik RouterOS</h3>
+              <p class="small text-berry-sub lh-base mb-0" data-i18n="skill1Sub">
+                Konfigurasi Gateway, DHCP Server, Hotspot Portal, Firewall NAT, dan pembagian bandwidth jaringan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2: Topologi & Routing -->
+        <div class="col-12 col-sm-6 col-lg-4 skill-item" data-skill-cat="network">
+          <div class="card pink-glass rounded-3xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-square">
+                  <i data-lucide="network" style="width: 20px; height: 20px;"></i>
+                </span>
+                <span class="badge rounded-pill badge-softpink" data-i18n="tagNet">
+                  Jaringan
+                </span>
+              </div>
+              <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="skill2Name">Topologi Jaringan & Routing</h3>
+              <p class="small text-berry-sub lh-base mb-0" data-i18n="skill2Sub">
+                Perancangan arsitektur jaringan LAN/WAN, subnetting IP, VLAN segmentation, dan konfigurasi switch.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 3: Database Management -->
+        <div class="col-12 col-sm-6 col-lg-4 skill-item" data-skill-cat="dev">
+          <div class="card pink-glass rounded-3xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-square">
+                  <i data-lucide="database" style="width: 20px; height: 20px;"></i>
+                </span>
+                <span class="badge rounded-pill badge-softpink" data-i18n="tagDb">
+                  Database
+                </span>
+              </div>
+              <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="skill3Name">Database Management (MySQL/SQL)</h3>
+              <p class="small text-berry-sub lh-base mb-0" data-i18n="skill3Sub">
+                Pemodelan ERD, perancangan tabel relasional, serta pengelolaan query CRUD untuk kebutuhan aplikasi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 4: Cashier & Web App Development -->
+        <div class="col-12 col-sm-6 col-lg-4 skill-item" data-skill-cat="dev">
+          <div class="card pink-glass rounded-3xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-square">
+                  <i data-lucide="layout" style="width: 20px; height: 20px;"></i>
+                </span>
+                <span class="badge rounded-pill badge-softpink" data-i18n="tagApp">
+                  Aplikasi
+                </span>
+              </div>
+              <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="skill4Name">Pengembangan Aplikasi Kasir & Web</h3>
+              <p class="small text-berry-sub lh-base mb-0" data-i18n="skill4Sub">
+                Membangun alur transaksi Point of Sale (POS), manajemen stok produk, dan antarmuka web responsif.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 5: LAN/WAN & Fiber Optic -->
+        <div class="col-12 col-sm-6 col-lg-4 skill-item" data-skill-cat="network">
+          <div class="card pink-glass rounded-3xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-square">
+                  <i data-lucide="cable" style="width: 20px; height: 20px;"></i>
+                </span>
+                <span class="badge rounded-pill badge-softpink" data-i18n="tagInfra">
+                  Infrastruktur
+                </span>
+              </div>
+              <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="skill5Name">Instalasi LAN/WAN & Fiber Optic</h3>
+              <p class="small text-berry-sub lh-base mb-0" data-i18n="skill5Sub">
+                Terminasi kabel UTP RJ45 (Straight/Cross), dasar penyambungan fiber optik, dan pengujian konektivitas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 6: Linux Server Administration -->
+        <div class="col-12 col-sm-6 col-lg-4 skill-item" data-skill-cat="network">
+          <div class="card pink-glass rounded-3xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-square">
+                  <i data-lucide="server" style="width: 20px; height: 20px;"></i>
+                </span>
+                <span class="badge rounded-pill badge-softpink" data-i18n="tagServer">
+                  Server
+                </span>
+              </div>
+              <h3 class="font-serif-display h5 fw-bold text-berry-dark mb-2" data-i18n="skill6Name">Administrasi Server Linux</h3>
+              <p class="small text-berry-sub lh-base mb-0" data-i18n="skill6Sub">
+                Pengelolaan layanan dasar server berbasis Linux, konfigurasi jaringan terminal, dan pemeliharaan sistem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SERTIFIKAT (SERTIF.JPEG) ==================== -->
+    <section id="certificate" class="reveal my-5 py-3" style="scroll-margin-top: 6rem;">
+      <div class="mb-4">
+        <span class="small fw-bold text-uppercase text-pink-accent" style="letter-spacing: 0.08em;" data-i18n="certTag">
+          Pencapaian & Kompetensi
+        </span>
+        <h2 class="font-serif-display h2 fw-bold text-berry-dark mt-1 mb-0" data-i18n="certTitle">
+          Sertifikat
+        </h2>
+      </div>
+
+      <div class="card pink-glass rounded-4xl shadow-blush border-0">
+        <div class="card-body p-4 p-sm-5">
+          <div class="row align-items-center g-4">
+            <!-- Bingkai sertif.jpeg -->
+            <div class="col-12 col-lg-7">
+              <div onclick="openCertificateModal()" class="cert-img-wrap shadow">
+                <img
+                  id="certImage"
+                  src="sertif.jpeg"
+                  alt="Sertifikat Juan Pincessa Dee Cherista"
+                  onerror="handleImageFallback(this, 'certificate')"
+                />
+                <div class="project-img-overlay">
+                  <span class="px-4 py-2 rounded-pill bg-softpink-50 text-berry-sub small fw-bold shadow-lg d-inline-flex align-items-center gap-2">
+                    <i data-lucide="zoom-in" class="text-pink-accent" style="width: 16px; height: 16px;"></i>
+                    <span data-i18n="certZoom">Klik untuk Memperbesar Sertifikat</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deskripsi Sertifikat -->
+            <div class="col-12 col-lg-5">
+              <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-softpink-100 text-pink-accent small fw-bold border border-softpink mb-3">
+                <i data-lucide="badge-check" class="text-pink-accent" style="width: 16px; height: 16px;"></i>
+                <span>sertif.jpeg</span>
+              </div>
+              <h3 class="font-serif-display h4 fw-bold text-berry-dark mb-3" data-i18n="certCardTitle">
+                Sertifikat Kompetensi & Pelatihan TJKT
+              </h3>
+              <p class="small text-berry-sub lh-lg mb-4" data-i18n="certCardDesc">
+                Bukti pencapaian dan kualifikasi kompetensi di bidang Teknik Jaringan Komputer dan Telekomunikasi selama menempuh pendidikan di SMKN 1 Blitar.
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <button type="button" onclick="openCertificateModal()"
+                  class="btn btn-softpink-solid rounded-4 px-4 py-2 small shadow-sm">
+                  <span data-i18n="certBtnView">Lihat Layar Penuh</span>
+                </button>
+                <label class="btn btn-outline-softpink rounded-4 px-3 py-2 small mb-0" style="cursor: pointer;">
+                  <span data-i18n="certBtnUpload">Pratinjau sertif.jpeg</span>
+                  <input type="file" accept="image/*" class="d-none" onchange="previewLocalFile(event, 'certImage')" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. KONTAK ==================== -->
+    <section id="contact" class="reveal my-5 py-3" style="scroll-margin-top: 6rem;">
+      <div class="text-center mx-auto mb-5" style="max-width: 40rem;">
+        <span class="small fw-bold text-uppercase text-pink-accent" style="letter-spacing: 0.08em;" data-i18n="contactTag">
+          Mari Terhubung
+        </span>
+        <h2 class="font-serif-display h2 fw-bold text-berry-dark mt-1 mb-2" data-i18n="contactTitle">
+          Kontak Saya
+        </h2>
+        <p class="text-berry-sub mb-0" data-i18n="contactSubtitle">
+          Hubungi saya secara langsung melalui email atau kunjungi profil Instagram pribadi saya di bawah ini.
+        </p>
+      </div>
+
+      <!-- 2 Kartu Kontak Langsung -->
+      <div class="row g-4 justify-content-center mx-auto" style="max-width: 56rem;">
+        <!-- Kartu 1: Email Pribadi -->
+        <div class="col-12 col-md-6">
+          <div class="card pink-glass rounded-4xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4 p-sm-5 d-flex flex-column justify-content-between gap-4">
+              <div class="d-flex align-items-start gap-3">
+                <div class="icon-square-solid" style="width: 3rem; height: 3rem;">
+                  <i data-lucide="mail" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                  <p class="small fw-bold text-uppercase text-pink-accent mb-1" style="letter-spacing: 0.05em;" data-i18n="emailLabel">
+                    Email Pribadi
+                  </p>
+                  <p class="fs-6 fw-bold text-berry-dark text-break mb-1">
+                    juanprincessa@gmail.com
+                  </p>
+                  <p class="small text-berry-sub mb-0" data-i18n="emailHint">
+                    Klik tombol di bawah untuk mengirim email langsung atau menyalin alamat email.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <a href="mailto:juanprincessa@gmail.com"
+                  class="btn btn-softpink-solid rounded-4 px-3 py-2 small d-inline-flex align-items-center gap-2 shadow-sm">
+                  <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+                  <span data-i18n="sendMailBtn">Buka Aplikasi Email</span>
+                </a>
+                <button type="button" onclick="copyEmail()"
+                  class="btn btn-pill-soft rounded-4 px-3 py-2 small d-inline-flex align-items-center gap-2">
+                  <i data-lucide="copy" class="text-pink-accent" style="width: 14px; height: 14px;"></i>
+                  <span data-i18n="copyEmailBtn">Salin Email</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Instagram Pribadi -->
+        <div class="col-12 col-md-6">
+          <div class="card pink-glass rounded-4xl shadow-blush hover-lift h-100 border-0">
+            <div class="card-body p-4 p-sm-5 d-flex flex-column justify-content-between gap-4">
+              <div class="d-flex align-items-start gap-3">
+                <div class="icon-square-solid" style="width: 3rem; height: 3rem;">
+                  <i data-lucide="instagram" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                  <p class="small fw-bold text-uppercase text-pink-accent mb-1" style="letter-spacing: 0.05em;" data-i18n="igLabel">
+                    Instagram Pribadi
+                  </p>
+                  <p class="fs-6 fw-bold text-berry-dark mb-1">
+                    @juanprincessa
+                  </p>
+                  <p class="small text-berry-sub mb-0" data-i18n="igHint">
+                    Ikuti keseharian dan dokumentasi kegiatan belajar saya di Instagram.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <a href="https://www.instagram.com/juanprincessa?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+                  target="_blank" rel="noopener noreferrer"
+                  class="btn btn-softpink rounded-4 px-4 py-2 small d-inline-flex align-items-center gap-2 shadow-sm">
+                  <span data-i18n="visitIgBtn">Kunjungi Instagram</span>
+                  <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="position-relative mt-5 border-top border-softpink" style="z-index: 10; background-color: rgba(255, 240, 246, 0.85); backdrop-filter: blur(10px);">
+    <div class="container py-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 small text-berry-sub" style="max-width: 1140px;">
+      <p class="fw-bold text-berry-dark d-flex align-items-center gap-2 mb-0">
+        <i data-lucide="flower-2" class="text-pink-accent" style="width: 16px; height: 16px;"></i>
+        <span>© <span id="currentYear"></span> Juan Pincessa Dee Cherista • TJKT SMKN 1 Blitar</span>
+      </p>
+      <p data-i18n="footerTagline" class="fw-medium text-pink-accent mb-0">
+        Estetika Soft Pink • Berkarya dengan Hati & Teknologi 🌸
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOTSTRAP 5 MODAL LIGHTBOX PROYEK & SERTIFIKAT ==================== -->
+  <div class="modal fade modal-softpink" id="lightboxModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header px-4 py-3">
+          <h3 class="modal-title font-serif-display h5 fw-bold text-berry-dark" id="modalTitle">Detail</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="rounded-4 overflow-hidden bg-softpink-100 border border-softpink mb-3 text-center">
+            <img id="modalImg" src="" alt="Preview" class="img-fluid mx-auto" style="max-height: 55vh; object-fit: contain;" />
+          </div>
+          <div id="modalTags" class="d-flex flex-wrap gap-2 mb-3"></div>
+          <p id="modalDesc" class="small text-berry-sub lh-lg mb-0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOTSTRAP 5 SOFT PINK TOAST NOTIFICATION ==================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="toast" class="toast toast-softpink shadow-blush-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-body d-flex align-items-center gap-2 py-3 px-3 small fw-bold">
+        <span class="rounded-circle d-inline-block flex-shrink-0" style="width: 10px; height: 10px; background-color: #F472B6;"></span>
+        <span id="toastMessage">Notifikasi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle (termasuk Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

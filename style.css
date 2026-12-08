@@ -1,0 +1,593 @@
+/* ==================== SOFT PINK BOOTSTRAP 5 THEME ==================== */
+:root {
+  --bg-blush: #FFF5F8;
+  --petal-pink: #FFE4EE;
+  --sakura: #FFD1E3;
+  --pink-border: #FBCFE8;
+  --pink-soft: #F9A8D4;
+  --pink-primary: #F472B6;
+  --pink-deep: #EC4899;
+  --pink-dark: #DB2777;
+  --berry-text: #501833;
+  --berry-sub: #702447;
+
+  /* Bootstrap 5 Variable Overrides */
+  --bs-body-bg: #FFF5F8;
+  --bs-body-color: #501833;
+  --bs-body-font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --bs-primary: #F472B6;
+  --bs-primary-rgb: 244, 114, 182;
+  --bs-border-color: #FBCFE8;
+  --bs-link-color: #EC4899;
+  --bs-link-hover-color: #DB2777;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-blush);
+  color: var(--berry-text);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #F472B6;
+  color: #ffffff;
+}
+
+/* Typography Helpers */
+.font-serif-display {
+  font-family: 'Playfair Display', 'Noto Sans SC', serif;
+}
+
+.text-berry-dark {
+  color: #501833 !important;
+}
+
+.text-berry-sub {
+  color: #702447 !important;
+}
+
+.text-pink-accent {
+  color: #EC4899 !important;
+}
+
+.text-pink-soft {
+  color: #F472B6 !important;
+}
+
+.bg-softpink-100 {
+  background-color: #FFE4EE !important;
+}
+
+.bg-softpink-50 {
+  background-color: rgba(255, 245, 248, 0.92) !important;
+}
+
+.border-softpink {
+  border-color: #FBCFE8 !important;
+}
+
+.border-softpink-strong {
+  border-color: #F9A8D4 !important;
+}
+
+/* Full Soft Pink Dreamy Background */
+.bg-softpink-dream {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 209, 227, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(249, 168, 212, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 20% 52%, rgba(255, 228, 238, 0.85) 0%, transparent 52%),
+    radial-gradient(circle at 82% 78%, rgba(251, 207, 232, 0.65) 0%, transparent 48%),
+    linear-gradient(180deg, #FFF5F8 0%, #FFE4EE 50%, #FFF5F8 100%);
+}
+
+/* Frosted Soft-Pink Glassmorphism Card */
+.pink-glass {
+  background: rgba(255, 240, 246, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #FBCFE8;
+}
+
+.shadow-blush {
+  box-shadow: 0 12px 36px -10px rgba(244, 114, 182, 0.25) !important;
+}
+
+.shadow-blush-lg {
+  box-shadow: 0 20px 45px -12px rgba(236, 72, 153, 0.30) !important;
+}
+
+/* Custom Rounded Corners */
+.rounded-4xl {
+  border-radius: 2rem !important;
+}
+
+.rounded-3xl {
+  border-radius: 1.5rem !important;
+}
+
+/* Bootstrap Navbar Customization */
+.navbar-softpink {
+  border-bottom: 1px solid rgba(251, 207, 232, 0.85);
+}
+
+.navbar-softpink .nav-link {
+  color: #702447;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 50rem;
+  transition: all 0.2s ease;
+}
+
+.navbar-softpink .nav-link:hover,
+.navbar-softpink .nav-link:focus {
+  background-color: #FFE4EE;
+  color: #EC4899;
+}
+
+.brand-icon-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 1rem;
+  background-color: #FFE4EE;
+  border: 1px solid #FBCFE8;
+  color: #EC4899;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar-brand:hover .brand-icon-box {
+  transform: scale(1.05);
+  background-color: #FFD1E3;
+}
+
+/* Language Switcher */
+.lang-switcher-group {
+  background-color: rgba(255, 228, 238, 0.95);
+  border: 1px solid #FBCFE8;
+  padding: 0.25rem;
+  border-radius: 50rem;
+}
+
+.lang-btn {
+  border: none;
+  border-radius: 50rem !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  color: #702447;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: #EC4899;
+}
+
+.lang-btn.active {
+  background-color: #F472B6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(244, 114, 182, 0.35);
+}
+
+/* Custom Bootstrap Buttons */
+.btn-softpink {
+  background: linear-gradient(135deg, #F472B6, #EC4899);
+  border: none;
+  color: #ffffff !important;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.btn-softpink:hover,
+.btn-softpink:focus {
+  background: linear-gradient(135deg, #EC4899, #DB2777);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -10px rgba(236, 72, 153, 0.45);
+}
+
+.btn-softpink-solid {
+  background-color: #F472B6;
+  border: 1px solid #F472B6;
+  color: #ffffff !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-softpink-solid:hover {
+  background-color: #EC4899;
+  border-color: #EC4899;
+  color: #ffffff !important;
+}
+
+.btn-outline-softpink {
+  background-color: rgba(255, 240, 246, 0.92);
+  border: 1px solid #FBCFE8;
+  color: #501833 !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-softpink:hover {
+  background-color: #FFE4EE;
+  border-color: #F9A8D4;
+  color: #501833 !important;
+}
+
+.btn-pill-soft {
+  background-color: #FFE4EE;
+  border: 1px solid #FBCFE8;
+  color: #702447 !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-pill-soft:hover {
+  background-color: #FFD1E3;
+  color: #501833 !important;
+}
+
+/* Filter Buttons */
+.filter-pill-btn {
+  background-color: #FFF0F6;
+  border: 1px solid #FBCFE8;
+  color: #702447;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 50rem;
+  transition: all 0.2s ease;
+}
+
+.filter-pill-btn:hover {
+  background-color: #FFE4EE;
+  color: #501833;
+}
+
+.filter-pill-btn.active {
+  background-color: #F472B6;
+  border-color: #F472B6;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
+}
+
+/* Soft Pink Badge */
+.badge-softpink {
+  background-color: #FFE4EE;
+  color: #DB2777;
+  border: 1px solid #FBCFE8;
+  font-weight: 800;
+  font-size: 0.7rem;
+  padding: 0.4rem 0.75rem;
+}
+
+/* Hero Profile Frame */
+.profile-frame-wrapper {
+  position: relative;
+  width: 16.5rem;
+  height: 16.5rem;
+}
+
+@media (min-width: 576px) {
+  .profile-frame-wrapper {
+    width: 20rem;
+    height: 20rem;
+  }
+}
+
+.profile-glow {
+  position: absolute;
+  inset: -0.75rem;
+  border-radius: 2.4rem;
+  background: linear-gradient(45deg, #FBCFE8, #FFE4EE, #F9A8D4);
+  opacity: 0.85;
+  filter: blur(18px);
+}
+
+.profile-border-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.2rem;
+  padding: 0.65rem;
+  background: linear-gradient(135deg, #F9A8D4, #FBCFE8, #F472B6);
+}
+
+.profile-inner-box {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.7rem;
+  overflow: hidden;
+  background-color: #FFE4EE;
+  position: relative;
+}
+
+.profile-inner-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.profile-inner-box:hover img {
+  transform: scale(1.05);
+}
+
+.camera-upload-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 240, 246, 0.92);
+  color: #DB2777;
+  border: 1px solid #FBCFE8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.camera-upload-btn:hover {
+  background-color: #F472B6;
+  color: #ffffff;
+}
+
+/* Interactive Hover Cards */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+.project-img-wrap {
+  position: relative;
+  height: 13rem;
+  background-color: #FFE4EE;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-img-wrap:hover img {
+  transform: scale(1.06);
+}
+
+.project-img-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(80, 24, 51, 0.42);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-img-wrap:hover .project-img-overlay {
+  opacity: 1;
+}
+
+/* Featured Winbox Banner */
+.winbox-banner {
+  background: linear-gradient(90deg, #F472B6 0%, #F9A8D4 50%, #F472B6 100%);
+  color: #ffffff;
+  border-radius: 2rem;
+}
+
+.icon-square {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1rem;
+  background-color: #FFE4EE;
+  border: 1px solid #FBCFE8;
+  color: #EC4899;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-square-solid {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #F472B6, #EC4899);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Certificate Frame */
+.cert-img-wrap {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 2px solid #FBCFE8;
+  background-color: #FFE4EE;
+  cursor: pointer;
+  aspect-ratio: 16 / 10;
+}
+
+.cert-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cert-img-wrap:hover img {
+  transform: scale(1.03);
+}
+
+.cert-img-wrap:hover .project-img-overlay {
+  opacity: 1;
+}
+
+/* Ambient Floating Quotes */
+.ambient-quote-bubble {
+  max-width: 19rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 240, 246, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #FBCFE8;
+}
+
+.launched-quote-bubble {
+  max-width: 22rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 240, 246, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #F9A8D4;
+}
+
+/* Animasi Aksen Quote Berterbangan */
+@keyframes driftSlow1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes driftSlow2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(-20px, -18px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes driftSlow3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(14px, 16px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes floatUpOnce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 45px, 0) scale(0.92);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translate3d(12px, -95px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(20px, -135px, 0) scale(0.96);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(105vh) translateX(45px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.quote-drift-1 { animation: driftSlow1 9s ease-in-out infinite; }
+.quote-drift-2 { animation: driftSlow2 11s ease-in-out infinite; }
+.quote-drift-3 { animation: driftSlow3 10s ease-in-out infinite; }
+.quote-launch { animation: floatUpOnce 5.5s ease-out forwards; }
+
+.sakura-petal {
+  position: fixed;
+  top: -5vh;
+  pointer-events: none;
+  z-index: 1;
+  color: rgba(249, 168, 212, 0.75);
+  user-select: none;
+  animation: petalFall linear infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bootstrap Modal & Toast Soft Pink Theme */
+.modal-softpink .modal-content {
+  background-color: #FFF5F8;
+  border: 1px solid #FBCFE8;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.modal-softpink .modal-header {
+  background-color: #FFE4EE;
+  border-bottom: 1px solid #FBCFE8;
+}
+
+.toast-softpink {
+  background-color: #FFF0F6 !important;
+  color: #501833 !important;
+  border: 1px solid #F9A8D4 !important;
+  border-radius: 1rem !important;
+}
+
+/* Soft Pink Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF5F8;
+}
+::-webkit-scrollbar-thumb {
+  background: #F9A8D4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F472B6;
+}
